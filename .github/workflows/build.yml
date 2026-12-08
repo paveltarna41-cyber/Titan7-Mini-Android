@@ -210,7 +210,7 @@ jobs:
           test "$(stat -c %s "$model")" -gt 450000000
           curl --fail --location --retry 3 "$base/LICENSE" -o app/src/main/assets/LICENSE-Qwen.txt
       - name: Compile and sign APK with debug key
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon --max-workers=2 --no-parallel -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" :app:assembleDebug
       - name: Verify APK
         run: |
           mkdir -p out
