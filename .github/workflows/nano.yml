@@ -220,7 +220,9 @@ jobs:
           assets=app/src/main/assets
           chat=Qwen3-0.6B-Q4_K_M.gguf
           coder=qwen2.5-coder-0.5b-instruct-q4_k_m.gguf
-          curl -fL --retry 3 "https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/main/$chat" -o "$assets/$chat"
+          echo "Downloading Qwen3 chat model"
+          curl -fL --retry 3 "https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/main/Qwen_Qwen3-0.6B-Q4_K_M.gguf" -o "$assets/$chat"
+          echo "Downloading Qwen2.5 Coder model"
           curl -fL --retry 3 "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/$coder" -o "$assets/$coder"
           for model in "$assets/$chat" "$assets/$coder"; do
             test "$(head -c 4 "$model")" = GGUF
